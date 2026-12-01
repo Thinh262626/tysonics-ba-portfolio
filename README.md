@@ -42,7 +42,7 @@ Plus automated reminders (19:00 the evening before each lesson, 22:00 check-in),
 | 1. Initiation | [Project charter and business case](docs/01-initiation/01-project-charter-and-business-case.md) · [Stakeholder register and RACI](docs/01-initiation/02-stakeholder-register-and-raci.md) |
 | 2. Analysis | [Elicitation summary](docs/02-analysis/03-elicitation-summary.md) · [As-Is / To-Be and gap analysis](docs/02-analysis/04-as-is-to-be-and-gap-analysis.md) |
 | 3. Requirements | [BRD](docs/03-requirements/05-business-requirements-document.md) · [SRS](docs/03-requirements/06-software-requirements-specification.md) · [Use cases](docs/03-requirements/07-use-case-specifications.md) · [Backlog and user stories](docs/03-requirements/08-product-backlog-and-user-stories.md) |
-| 4. Design | [Solution architecture and data model](docs/04-design/09-solution-architecture-and-data-model.md) · [Architecture decisions](docs/04-design/adr/) |
+| 4. Design | [Solution architecture and data model](docs/04-design/09-solution-architecture-and-data-model.md) · [Wireframes and screen flow](docs/04-design/09b-wireframes-and-screen-flow.md) · [Architecture decisions](docs/04-design/adr/) |
 | 5. Testing | [Test strategy and defect log](docs/05-testing/10-test-strategy-and-defect-log.md) · [UAT plan and cases](docs/05-testing/11-uat-plan-and-test-cases.md) · [Traceability matrix](docs/05-testing/12-requirements-traceability-matrix.md) |
 | 6. Release | [Release plan, change requests, release notes](docs/06-release/13-release-plan-and-notes.md) · [Operations runbook](docs/06-release/14-operations-runbook-and-handover.md) |
 | 7. User guides | [English](docs/07-user-guides/15-user-guide-en.md) · [Tiếng Việt](docs/07-user-guides/16-huong-dan-su-dung-vi.md) |
@@ -80,7 +80,7 @@ fails if any document cites an unknown ID, if a requirement has no business pare
 | Business analysis approach | IIBA BABOK® Guide v3: planning, elicitation, requirements life-cycle management, strategy analysis, solution evaluation |
 | Requirements specification | ISO/IEC/IEEE 29148:2018 SRS structure; ISO/IEC 25010 quality attributes |
 | Prioritisation and stories | MoSCoW, INVEST user stories, Gherkin (Given/When/Then) acceptance criteria, story mapping |
-| Modelling | BPMN-style process flows (As-Is / To-Be), UML use case and sequence diagrams, ERD, C4 model |
+| Modelling | BPMN-style process flows (As-Is / To-Be), UML use case and sequence diagrams, ERD, C4 model, low-fidelity wireframes and screen flow |
 | Stakeholder management | Stakeholder register, power–interest grid, RACI matrix, communication plan |
 | Analysis | Root-cause analysis (5 Whys), gap analysis, content audit |
 | Design governance | Architecture Decision Records (ADR) |

@@ -10,6 +10,7 @@ A one-page view of the business analysis outcomes. Every claim links to evidence
 | **11 business requirements, 14 business rules** baselined in the BRD | [BRD](../03-requirements/05-business-requirements-document.md) |
 | **32 functional and 7 non-functional requirements** specified to ISO/IEC/IEEE 29148, each with an acceptance criterion | [SRS](../03-requirements/06-software-requirements-specification.md) |
 | **6 fully dressed use cases, 24 user stories** with Gherkin acceptance criteria | [Use cases](../03-requirements/07-use-case-specifications.md) · [Backlog](../03-requirements/08-product-backlog-and-user-stories.md) |
+| **5 low-fidelity wireframes** and a screen flow, each element annotated and traced to a requirement | [Wireframes](../04-design/09b-wireframes-and-screen-flow.md) |
 | **Requirements traceability matrix generated from a single register**; the build fails on an orphan requirement or an untested story | [RTM](../05-testing/12-requirements-traceability-matrix.md) |
 | Content audit turned into a business rule and a **19-step automated quality gate** protecting **8,503 questions in 183 sets** | [Test strategy](../05-testing/10-test-strategy-and-defect-log.md) |
 | Re-plan to production in **6 days**; **5 change requests** delivered the following week | [Release plan](../06-release/13-release-plan-and-notes.md) |

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>TYSONICS wireframes</title>
+<link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ln:#2b2b2b;--fill:#ececec;--fill2:#f7f7f7;--mute:#777;--call:#c0392b}
+*{box-sizing:border-box}body{margin:0;background:#fff;font-family:'Balsamiq Sans',Arial,sans-serif;color:var(--ln)}
+.board{display:inline-block;padding:28px 34px 34px;background:#fff}
+.cap{font-size:15px;font-weight:700;margin:0 0 4px}.capsub{font-size:12px;color:var(--mute);margin:0 0 16px}
+.phone{width:360px;border:2px solid var(--ln);border-radius:26px;padding:14px 14px 16px;position:relative;background:#fff}
+.phone .notch{width:90px;height:8px;border-radius:6px;background:var(--fill);margin:0 auto 12px}
+.desk{width:1180px;border:2px solid var(--ln);border-radius:8px;position:relative;background:#fff;overflow:hidden}
+.bar{height:26px;border-bottom:2px solid var(--ln);display:flex;align-items:center;gap:6px;padding:0 10px;background:var(--fill2)}
+.bar i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ln);display:inline-block}
+.box{border:1.6px solid var(--ln);border-radius:8px;padding:10px;background:#fff;position:relative}
+.fill{background:var(--fill)}.soft{background:var(--fill2)}
+.row{display:flex;gap:8px;align-items:center}.col{display:flex;flex-direction:column;gap:8px}
+.grow{flex:1}.c{text-align:center}.r{text-align:right}
+.t{font-size:13px}.s{font-size:11px;color:var(--mute)}.b{font-weight:700}.h{font-size:17px;font-weight:700}.hh{font-size:22px;font-weight:700}
+.btn{border:1.8px solid var(--ln);border-radius:8px;padding:9px 12px;text-align:center;font-weight:700;font-size:13px;background:#d9d9d9}
+.btn.ghost{background:#fff}
+.line{height:8px;border-radius:4px;background:var(--fill)}
+.img{border:1.6px solid var(--ln);border-radius:6px;background:
+ linear-gradient(to top right,transparent calc(50% - 1px),#999 50%,transparent calc(50% + 1px)),
+ linear-gradient(to top left,transparent calc(50% - 1px),#999 50%,transparent calc(50% + 1px));}
+.digit{width:40px;height:48px;border:1.8px solid var(--ln);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700}
+.chip{display:inline-block;border:1.4px solid var(--ln);border-radius:12px;padding:1px 8px;font-size:11px;margin:0 3px 3px 0;background:#fff}
+.opt{border:1.6px solid var(--ln);border-radius:8px;padding:9px 10px;font-size:13px;display:flex;gap:8px;align-items:center}
+.opt .dot{width:16px;height:16px;border-radius:50%;border:1.6px solid var(--ln);flex:none}
+.opt.ok{border-width:3px;background:#eaeaea}.opt.ok .dot{background:var(--ln)}
+.opt.bad{border-style:dashed}
+.nav{display:flex;justify-content:space-around;border-top:1.6px solid var(--ln);padding-top:8px;margin-top:12px}
+.nav div{text-align:center;font-size:10px}.nav div:before{content:"";display:block;width:18px;height:18px;border:1.5px solid var(--ln);border-radius:5px;margin:0 auto 2px}
+.tile{border:1.6px solid var(--ln);border-radius:10px;padding:10px 8px;min-height:70px;position:relative}
+.tile:before{content:"";display:block;width:20px;height:20px;border:1.5px solid var(--ln);border-radius:6px;margin-bottom:6px}
+.badge{position:absolute;top:8px;right:8px;font-size:10px;border:1.4px solid var(--ln);border-radius:10px;padding:0 6px;background:#fff}
+.call{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--call);color:#fff;font:700 12px/22px Arial,sans-serif;text-align:center;z-index:5;box-shadow:0 0 0 2px #fff}
+.side{width:210px;border-right:2px solid var(--ln);padding:14px 12px;background:var(--fill2)}
+.side div{font-size:13px;padding:7px 8px;border-radius:6px;margin-bottom:2px}.side .on{border:1.6px solid var(--ln);background:#fff;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:12px}th,td{border-bottom:1.4px solid #bbb;padding:7px 8px;text-align:left}th{border-bottom:2px solid var(--ln);font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+.prog{height:10px;border:1.5px solid var(--ln);border-radius:6px;overflow:hidden}.prog span{display:block;height:100%;background:#9a9a9a}
+.note{font-size:11px;color:var(--mute);margin-top:12px;max-width:360px}
+.pair{display:flex;gap:40px;align-items:flex-start}
+.lock{font-size:12px;border:1.6px dashed var(--ln);border-radius:8px;padding:8px 10px}
+</style></head><body>
+
+<!-- W-01 -->
+<div class="board" id="w01">
+<p class="cap">W-01 · Student sign-in</p><p class="capsub">Mobile 360 px · default and error states</p>
+<div class="pair">
+ <div class="phone"><div class="notch"></div>
+  <div class="col" style="gap:14px">
+   <div class="row" style="justify-content:center;gap:6px"><div class="img" style="width:34px;height:34px;border-radius:50%"></div><span class="h">TYSONICS</span></div>
+   <div class="c"><div class="hh">Enter your class code</div><div class="s">The 6 digits your tutor gave you</div></div>
+   <div style="position:relative"><span class="call" style="left:-8px;top:-10px">1</span><div class="box c" style="font-size:24px;font-weight:700;letter-spacing:10px;padding:12px">381 _ _ _</div></div>
+   <div style="position:relative"><span class="call" style="right:-8px;top:-10px">2</span><div class="btn">Enter the class</div></div>
+   <div class="s c">No account, no password. Lost your code? Ask your tutor.</div>
+   <div class="line" style="width:60%;margin:30px auto 0"></div>
+   <div class="s c" style="position:relative"><span class="call" style="left:20px;top:-4px">3</span>Tutor sign-in</div>
+  </div>
+ </div>
+ <div class="phone"><div class="notch"></div>
+  <div class="col" style="gap:14px">
+   <div class="row" style="justify-content:center;gap:6px"><div class="img" style="width:34px;height:34px;border-radius:50%"></div><span class="h">TYSONICS</span></div>
+   <div class="c"><div class="hh">Enter your class code</div><div class="s">The 6 digits your tutor gave you</div></div>
+   <div class="box c" style="font-size:24px;font-weight:700;letter-spacing:10px;padding:12px">123450</div>
+   <div class="box soft t" style="position:relative;border-style:dashed"><span class="call" style="left:-8px;top:-10px">4</span><b>Code not found.</b> Check the digits or ask your tutor.</div>
+   <div class="btn">Enter the class</div>
+   <div class="box soft s" style="position:relative;border-style:dashed"><span class="call" style="left:-8px;top:-10px">5</span>Too many attempts. Try again in 12 minutes.</div>
+  </div>
+ </div>
+</div></div>
+
+<!-- W-02 -->
+<div class="board" id="w02">
+<p class="cap">W-02 · Student home</p><p class="capsub">Mobile 360 px · after sign-in</p>
+<div class="phone" style="padding-bottom:12px"><div class="notch"></div>
+ <div class="col" style="gap:10px">
+  <div class="row"><div class="img" style="width:38px;height:38px;border-radius:50%"></div><div class="grow"><div class="b t">Hi, Student A</div><div class="s">Grade 9 · Entrance exam track</div></div><div class="chip">5-day streak</div></div>
+  <div class="box fill" style="position:relative"><span class="call" style="left:-8px;top:-10px">1</span><div class="s">Next lesson</div><div class="b t">Thu 4 Dec · 19:00 – 20:30 · Online</div><div class="s">Topic: Passive voice review</div></div>
+  <div class="box" style="position:relative"><span class="call" style="left:-8px;top:-10px">2</span><div class="row"><div class="grow"><div class="b t">Continue: Unit 6 practice</div><div class="s">12 of 20 done</div></div><div class="btn" style="padding:6px 10px">Resume</div></div><div class="prog" style="margin-top:6px"><span style="width:60%"></span></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;position:relative"><span class="call" style="left:-8px;top:-10px">3</span>
+   <div class="tile t">Materials</div><div class="tile t">Practice</div><div class="tile t">Flashcards<span class="badge">8 due</span></div>
+   <div class="tile t">Mistakes<span class="badge">14</span></div><div class="tile t">Listening</div><div class="tile t">Mock exam</div>
+  </div>
+  <div class="box" style="position:relative"><span class="call" style="left:-8px;top:-10px">4</span><div class="row"><div class="grow"><div class="b t">Homework due Friday</div><div class="s">Writing task · upload a photo or file</div></div><div class="btn ghost" style="padding:6px 10px">Submit</div></div></div>
+  <div class="box soft" style="position:relative;border-style:dashed"><span class="call" style="left:-8px;top:-10px">5</span><div class="row"><div class="grow t"><b>Your tutor is broadcasting</b><div class="s">Live lesson board</div></div><div class="btn" style="padding:6px 10px">Watch</div></div></div>
+ </div>
+ <div class="nav"><div>Home</div><div>Learn</div><div>Results</div><div>Me</div></div>
+</div></div>
+
+<!-- W-03 -->
+<div class="board" id="w03">
+<p class="cap">W-03 · Practice question</p><p class="capsub">Mobile 360 px · answering, then graded</p>
+<div class="pair">
+ <div class="phone"><div class="notch"></div>
+  <div class="col" style="gap:10px">
+   <div class="row"><span class="s">‹ Unit 6</span><div class="grow"></div><span class="s" style="position:relative">Question 13 / 20<span class="call" style="right:-26px;top:-4px">1</span></span></div>
+   <div class="prog"><span style="width:62%"></span></div>
+   <div class="chip" style="width:max-content">Grammar · Passive voice</div>
+   <div class="t b">The new bridge ______ by the end of next year.</div>
+   <div class="col" style="gap:7px;position:relative"><span class="call" style="left:-8px;top:-10px">2</span>
+    <div class="opt"><span class="dot"></span>A. will complete</div>
+    <div class="opt" style="border-width:3px"><span class="dot" style="background:#888"></span>B. will be completed</div>
+    <div class="opt"><span class="dot"></span>C. is completing</div>
+    <div class="opt"><span class="dot"></span>D. will have been completed</div>
+   </div>
+   <div style="position:relative;margin-top:6px"><span class="call" style="right:-8px;top:-10px">3</span><div class="btn">Confirm answer</div></div>
+   <div class="row s"><span>? Ask the tutor</span><div class="grow"></div><span>Look up a word</span></div>
+  </div>
+ </div>
+ <div class="phone"><div class="notch"></div>
+  <div class="col" style="gap:10px">
+   <div class="row"><span class="s">‹ Unit 6</span><div class="grow"></div><span class="s">Question 13 / 20</span></div>
+   <div class="prog"><span style="width:62%"></span></div>
+   <div class="chip" style="width:max-content">Grammar · Passive voice</div>
+   <div class="t b">The new bridge ______ by the end of next year.</div>
+   <div class="col" style="gap:7px;position:relative"><span class="call" style="left:-8px;top:-10px">4</span>
+    <div class="opt"><span class="dot"></span>A. will complete</div>
+    <div class="opt bad"><span class="dot"></span>B. will be completed · your answer</div>
+    <div class="opt"><span class="dot"></span>C. is completing</div>
+    <div class="opt ok"><span class="dot"></span>D. will have been completed ✓</div>
+   </div>
+   <div class="box soft" style="position:relative"><span class="call" style="left:-8px;top:-10px">5</span><div class="b t">Explanation (in Vietnamese)</div><div class="line" style="margin:6px 0"></div><div class="line" style="width:85%;margin-bottom:6px"></div><div class="line" style="width:60%"></div></div>
+   <div class="s" style="position:relative;padding-left:26px"><span class="call" style="left:-8px;top:-4px">6</span>Added to your mistake notebook</div>
+   <div class="btn">Next question</div>
+  </div>
+ </div>
+</div></div>
+
+<!-- W-04 -->
+<div class="board" id="w04">
+<p class="cap">W-04 · Tutor dashboard</p><p class="capsub">Desktop 1280 px · "who needs attention today"</p>
+<div class="desk"><div class="bar"><i></i><i></i><i></i><div class="line" style="width:300px;margin-left:16px;background:#fff;border:1.4px solid var(--ln)"></div></div>
+ <div class="row" style="align-items:stretch;gap:0">
+  <div class="side" style="position:relative"><span class="call" style="left:6px;top:6px">1</span>
+   <div class="b" style="font-size:15px;margin:4px 0 12px 22px">TYSONICS · Tutor</div>
+   <div class="on">Dashboard</div><div>Calendar</div><div>Monthly ledger</div><div>Materials</div><div>Question bank</div><div>Mock exams</div><div>Submissions</div><div>School grades</div><div>Mailbox</div><div>Live classroom</div><div>Settings</div>
+  </div>
+  <div class="grow" style="padding:16px 18px">
+   <div class="row" style="margin-bottom:12px"><div class="hh grow">Today · Mon 1 Dec</div><div class="btn ghost" style="padding:6px 12px">Open live classroom</div></div>
+   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;position:relative"><span class="call" style="left:-10px;top:-10px">2</span>
+    <div class="box"><div class="s">Lessons to confirm</div><div class="hh">2</div><div class="s">from yesterday</div></div>
+    <div class="box"><div class="s">Submissions to review</div><div class="hh">3</div><div class="s">oldest 2 days</div></div>
+    <div class="box"><div class="s">Lessons today</div><div class="hh">4</div><div class="s">next 17:30</div></div>
+    <div class="box"><div class="s">Inactive 3+ days</div><div class="hh">1</div><div class="s">student</div></div>
+   </div>
+   <div class="box" style="position:relative;padding:6px 10px"><span class="call" style="left:-10px;top:-10px">3</span>
+    <div class="row" style="padding:6px 0"><div class="b t grow">Students</div><div class="chip">All tracks ▾</div><div class="chip">Sort: needs attention ▾</div></div>
+    <table><tr><th>Student</th><th>Track</th><th>Last active</th><th>Study time (7 days)</th><th>Weak skills</th><th>Next lesson</th><th></th></tr>
+     <tr><td><b>Student A</b></td><td>Grade 9 · entrance</td><td>Today 07:40</td><td><div class="prog" style="width:120px"><span style="width:80%"></span></div> 3 h 10</td><td><span class="chip">Word form</span><span class="chip">Passive</span></td><td>Thu 19:00</td><td class="s">Open ›</td></tr>
+     <tr><td><b>Student B</b></td><td>Grade 12 · graduation</td><td>4 days ago ⚠</td><td><div class="prog" style="width:120px"><span style="width:15%"></span></div> 0 h 35</td><td><span class="chip">Reading</span></td><td>Today 17:30</td><td class="s">Open ›</td></tr>
+     <tr><td><b>Student C</b></td><td>Grade 11 · school</td><td>Yesterday</td><td><div class="prog" style="width:120px"><span style="width:50%"></span></div> 1 h 50</td><td><span class="chip">Listening</span><span class="chip">Tenses</span></td><td>Wed 18:00</td><td class="s">Open ›</td></tr>
+    </table>
+   </div>
+   <div class="s" style="margin-top:8px">Names are personas. Real students are minors and never appear in project documents.</div>
+  </div>
+ </div>
+</div></div>
+
+<!-- W-05 -->
+<div class="board" id="w05">
+<p class="cap">W-05 · Monthly ledger</p><p class="capsub">Desktop 1280 px · review, lock, send confirmation links</p>
+<div class="desk"><div class="bar"><i></i><i></i><i></i><div class="line" style="width:300px;margin-left:16px;background:#fff;border:1.4px solid var(--ln)"></div></div>
+ <div class="row" style="align-items:stretch;gap:0">
+  <div class="side"><div class="b" style="font-size:15px;margin:4px 0 12px">TYSONICS · Tutor</div><div>Dashboard</div><div>Calendar</div><div class="on">Monthly ledger</div><div>Materials</div><div>Question bank</div><div>Mock exams</div><div>Submissions</div><div>School grades</div><div>Mailbox</div><div>Live classroom</div><div>Settings</div></div>
+  <div class="grow" style="padding:16px 18px">
+   <div class="row" style="margin-bottom:12px;position:relative"><span class="call" style="left:-10px;top:-8px">1</span><div class="chip" style="margin-left:14px">‹</div><div class="hh">November 2026</div><div class="chip">›</div><div class="chip">Status: Draft</div><div class="grow"></div>
+    <div style="position:relative"><span class="call" style="left:-12px;top:-10px">2</span><div class="btn">Lock month</div></div></div>
+   <div class="box" style="position:relative;padding:6px 10px"><span class="call" style="left:-10px;top:-10px">3</span>
+    <table><tr><th>Student</th><th>Sessions taught</th><th>Cancelled</th><th>Unconfirmed</th><th>Tuition</th><th>Parent confirmation</th></tr>
+     <tr><td><b>Student A</b></td><td>8</td><td>0</td><td>0</td><td>••••••</td><td><span class="chip">Confirmed 30 Nov</span></td></tr>
+     <tr><td><b>Student B</b></td><td>7</td><td>1</td><td><b>1 ⚠</b></td><td>••••••</td><td><span class="chip">Not sent</span> <span class="s">Send link ›</span></td></tr>
+     <tr><td><b>Student C</b></td><td>8</td><td>0</td><td>0</td><td>••••••</td><td><span class="chip">Disputed</span> <span class="s">View note ›</span></td></tr>
+    </table>
+   </div>
+   <div class="row" style="margin-top:12px;gap:12px;align-items:flex-start">
+    <div class="lock grow" style="position:relative"><span class="call" style="left:-10px;top:-10px">4</span><b>Tuition is hidden.</b> Enter the tuition passcode to show amounts. <span class="chip">Passcode ____</span></div>
+    <div class="box soft grow t" style="position:relative"><span class="call" style="left:-10px;top:-10px">5</span><b>Before locking:</b> 1 lesson is unconfirmed. Confirm or cancel it, then lock. Locked months are read-only until unlocked.</div>
+   </div>
+  </div>
+ </div>
+</div></div>
+</body></html>

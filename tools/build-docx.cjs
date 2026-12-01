@@ -53,9 +53,19 @@ function blocks(tokens, ctx) {
         out.push(new d.Paragraph({ heading: t.depth === 1 ? d.HeadingLevel.TITLE : level, children: inline(t.tokens) }));
         break;
       }
-      case "paragraph":
+      case "paragraph": {
+        const imgTok = (t.tokens || []).length === 1 && t.tokens[0].type === "image" ? t.tokens[0] : null;
+        if (imgTok && ctx.dir && /\.png$/i.test(imgTok.href) && !/^https?:/.test(imgTok.href)) {
+          const buf = fs.readFileSync(path.join(ctx.dir, imgTok.href));
+          const w = buf.readUInt32BE(16), hgt = buf.readUInt32BE(20);
+          const k = Math.min(600 / w, 620 / hgt);
+          out.push(new d.Paragraph({ alignment: d.AlignmentType.CENTER, spacing: { before: 120, after: 160 },
+            children: [new d.ImageRun({ type: "png", data: buf, transformation: { width: Math.round(w * k), height: Math.round(hgt * k) } })] }));
+          break;
+        }
         out.push(new d.Paragraph({ spacing: { after: 120 }, children: inline(t.tokens) }));
         break;
+      }
       case "blockquote":
         for (const p of t.tokens.filter((x) => x.type === "paragraph"))
           out.push(new d.Paragraph({
@@ -177,7 +187,7 @@ function makeDoc(children) {
   const all = [];
   for (const rel of docs) {
     const md = fs.readFileSync(path.join(ROOT, rel), "utf8").replace(/^---\n[\s\S]*?\n---\n/, ""); // drop ADR front matter
-    const ctx = { listLevel: 0, olId: 0, listInstance: 0 };
+    const ctx = { listLevel: 0, olId: 0, listInstance: 0, dir: path.dirname(path.join(ROOT, rel)) };
     const children = blocks(marked.lexer(md), ctx);
     all.push(children);
     const name = rel === "README.md" ? "00-README-case-study" : path.basename(rel, ".md");
@@ -186,7 +196,7 @@ function makeDoc(children) {
   const fresh = [];
   for (const rel of docs) {
     const md = fs.readFileSync(path.join(ROOT, rel), "utf8").replace(/^---\n[\s\S]*?\n---\n/, "");
-    fresh.push(blocks(marked.lexer(md), { listLevel: 0, olId: 0, listInstance: 0 }));
+    fresh.push(blocks(marked.lexer(md), { listLevel: 0, olId: 0, listInstance: 0, dir: path.dirname(path.join(ROOT, rel)) }));
   }
   fs.writeFileSync(path.join(OUT, "TYSONICS-BA-Portfolio-Full.docx"), await d.Packer.toBuffer(makeDoc(fresh)));
   console.log(`Built ${docs.length} documents + 1 combined file in word/`);

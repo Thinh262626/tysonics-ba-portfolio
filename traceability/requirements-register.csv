@@ -1,0 +1,129 @@
+id,type,title,parent,priority,status
+BR-01,Business,Centralise learning materials and make them usable on a phone,,Must,Delivered
+BR-02,Business,Self-practice with immediate server-verified grading and explanations,,Must,Delivered
+BR-03,Business,Give the tutor a per-student view of progress and weak skills,,Must,Delivered
+BR-04,Business,Cut tutor admin time for scheduling attendance and the monthly ledger,,Must,Delivered
+BR-05,Business,Keep parents informed with transparent reports and session confirmation,,Should,Delivered
+BR-06,Business,Automate reminders to reduce missed lessons and homework,,Should,Delivered
+BR-07,Business,Support exam preparation with timed mock exams,,Should,Delivered
+BR-08,Business,Support live online lessons with shared annotation,,Could,In release candidate
+BR-09,Business,Protect minors' personal data and answer keys,,Must,Delivered
+BR-10,Business,Guarantee content quality before anything reaches students,,Must,Delivered
+BR-11,Business,Run on free tiers and stay maintainable by one person with AI agents,,Must,Delivered
+FR-01,Functional,Student signs in with a 6-digit class code (no password no account list),BR-09,Must,Delivered
+FR-02,Functional,Tutor signs in with a passcode or a device passkey (WebAuthn),BR-09,Must,Delivered
+FR-03,Functional,Failed sign-in attempts are throttled per IP,BR-09,Must,Delivered
+FR-04,Functional,Student sees only materials of their own programme and their own private files,BR-01,Must,Delivered
+FR-05,Functional,Word and PDF materials open in the browser without downloading an app,BR-01,Must,Delivered
+FR-06,Functional,Practice sets show one question at a time and grade on the server after confirmation,BR-02,Must,Delivered
+FR-07,Functional,Every graded answer shows the correct option and a Vietnamese explanation,BR-02,Must,Delivered
+FR-08,Functional,Wrong answers are collected into a personal mistake notebook for re-practice,BR-02,Should,Delivered
+FR-09,Functional,Vocabulary flashcards are scheduled with spaced repetition,BR-02,Should,Delivered
+FR-10,Functional,Listening practice with studio audio dictation and server grading,BR-02,Should,Delivered
+FR-11,Functional,Results page shows scores and a breakdown by skill,BR-03,Must,Delivered
+FR-12,Functional,Tutor dashboard lists each student's activity study time and weak skills,BR-03,Must,Delivered
+FR-13,Functional,Tutor records school grades per term and exam type,BR-03,Should,Delivered
+FR-14,Functional,Students upload homework files and the tutor reviews them,BR-03,Should,Delivered
+FR-15,Functional,Month calendar lets the tutor schedule record and confirm lessons on any date,BR-04,Must,Delivered
+FR-16,Functional,Pending lessons are surfaced for confirmation each evening,BR-04,Must,Delivered
+FR-17,Functional,Monthly ledger totals sessions and can be locked after review,BR-04,Must,Delivered
+FR-18,Functional,Tuition figures are hidden behind a separate passcode,BR-09,Should,Delivered
+FR-19,Functional,Parents open a read-only portal through a signed link,BR-05,Should,Delivered
+FR-20,Functional,Parents confirm the month's sessions through a signed link,BR-05,Should,Delivered
+FR-21,Functional,Email reminder is sent the evening before each lesson,BR-06,Should,Delivered
+FR-22,Functional,22:00 progress check-in email reports each student's day,BR-06,Should,Delivered
+FR-23,Functional,Every outgoing email is logged in a tutor mailbox view,BR-06,Could,Delivered
+FR-24,Functional,Timed mock exams run on a server clock and score on a 10-point scale,BR-07,Should,Delivered
+FR-25,Functional,Tutor imports a new exam from plain text,BR-07,Could,Delivered
+FR-26,Functional,Live classroom shows a document or whiteboard with annotation tools,BR-08,Could,In release candidate
+FR-27,Functional,Annotations broadcast to the student's screen at matching positions,BR-08,Could,In release candidate
+FR-28,Functional,Draft lesson notes and timers survive a page reload,BR-08,Could,In release candidate
+FR-29,Functional,Lesson can be closed from the live classroom into the ledger without duplicates,BR-04,Could,In release candidate
+FR-30,Functional,Every content change passes an automated quality gate before deployment,BR-10,Must,Delivered
+FR-31,Functional,Question bank is validated for answer keys structure and duplicates,BR-10,Must,Delivered
+FR-32,Functional,Text-to-speech and media streams require a signed-in user,BR-09,Must,Delivered
+NFR-01,Non-functional,Every student screen works at 360 px width without horizontal scrolling,BR-01,Must,Delivered
+NFR-02,Non-functional,Answer keys never reach the student browser before grading,BR-09,Must,Delivered
+NFR-03,Non-functional,Personal data of minors is not exposed across students,BR-09,Must,Delivered
+NFR-04,Non-functional,Live data is backed up nightly and restorable,BR-11,Must,Delivered
+NFR-05,Non-functional,Running cost stays inside free tiers,BR-11,Must,Delivered
+NFR-06,Non-functional,Storage layer refuses writes that would shrink stored data unexpectedly,BR-11,Must,Delivered
+NFR-07,Non-functional,Security headers limit camera microphone and framing to the app itself,BR-09,Must,Delivered
+UC-01,UseCase,Enter the class with a class code,FR-01,Must,Delivered
+UC-02,UseCase,Complete a practice set,FR-06,Must,Delivered
+UC-03,UseCase,Review vocabulary with spaced repetition,FR-09,Should,Delivered
+UC-04,UseCase,Record and confirm a lesson,FR-15,Must,Delivered
+UC-05,UseCase,Close the monthly ledger and inform parents,FR-17,Must,Delivered
+UC-06,UseCase,Teach a live lesson and broadcast to the student,FR-26,Could,In release candidate
+US-01,UserStory,Sign in with my class code,FR-01,Must,Delivered
+US-02,UserStory,Sign in as tutor with a passkey,FR-02,Must,Delivered
+US-03,UserStory,Open my materials on my phone,FR-04,Must,Delivered
+US-04,UserStory,Practise and see why an answer is right,FR-06,Must,Delivered
+US-05,UserStory,Re-practise my own mistakes,FR-08,Should,Delivered
+US-06,UserStory,Review vocabulary when it is due,FR-09,Should,Delivered
+US-07,UserStory,Practise listening with dictation,FR-10,Should,Delivered
+US-08,UserStory,See my results by skill,FR-11,Must,Delivered
+US-09,UserStory,See which student needs attention today,FR-12,Must,Delivered
+US-10,UserStory,Record a student's school grades,FR-13,Should,Delivered
+US-11,UserStory,Submit homework as a file,FR-14,Should,Delivered
+US-12,UserStory,Schedule and record lessons on a calendar,FR-15,Must,Delivered
+US-13,UserStory,Confirm today's lessons in the evening,FR-16,Must,Delivered
+US-14,UserStory,Close the month's ledger,FR-17,Must,Delivered
+US-15,UserStory,Follow my child's progress as a parent,FR-19,Should,Delivered
+US-16,UserStory,Confirm the month's sessions as a parent,FR-20,Should,Delivered
+US-17,UserStory,Get reminded before a lesson,FR-21,Should,Delivered
+US-18,UserStory,Check which emails went out,FR-23,Could,Delivered
+US-19,UserStory,Sit a timed mock exam,FR-24,Should,Delivered
+US-20,UserStory,Import an exam from text,FR-25,Could,Delivered
+US-21,UserStory,Annotate a document live,FR-26,Could,In release candidate
+US-22,UserStory,See the tutor's annotations on my screen,FR-27,Could,In release candidate
+US-23,UserStory,Keep my lesson draft if the page reloads,FR-28,Could,In release candidate
+US-24,UserStory,Block faulty content before it is published,FR-30,Must,Delivered
+TC-01,TestCase,Valid class code opens the student home,US-01,Must,Passed
+TC-02,TestCase,Invalid code is rejected and repeated failures are throttled,US-01,Must,Passed
+TC-03,TestCase,Tutor area redirects when not signed in,US-02,Must,Passed
+TC-04,TestCase,Student cannot open another student's private material,US-03,Must,Passed
+TC-05,TestCase,Word material renders in the browser at 360 px,US-03,Must,Passed
+TC-06,TestCase,Answer is graded only after confirmation and explanation appears,US-04,Must,Passed
+TC-07,TestCase,Page source contains no answer key before grading,US-04,Must,Passed
+TC-08,TestCase,Wrong answer appears in the mistake notebook,US-05,Should,Passed
+TC-09,TestCase,Due flashcards are offered and rescheduled after rating,US-06,Should,Passed
+TC-10,TestCase,Listening dictation is graded on the server,US-07,Should,Passed
+TC-11,TestCase,Results page shows the skill breakdown,US-08,Must,Passed
+TC-12,TestCase,Dashboard shows study time and weak skills per student,US-09,Must,Passed
+TC-13,TestCase,School grade is saved and shown on the parent portal,US-10,Should,Passed
+TC-14,TestCase,Uploaded homework appears in the tutor review list,US-11,Should,Passed
+TC-15,TestCase,Lesson can be recorded on a past date from the calendar,US-12,Must,Passed
+TC-16,TestCase,Pending lessons are listed with readable dates,US-13,Must,Passed
+TC-17,TestCase,Locked month cannot be edited and tuition needs its passcode,US-14,Must,Passed
+TC-18,TestCase,Parent link opens read-only data for one student only,US-15,Should,Passed
+TC-19,TestCase,Parent confirmation or dispute is recorded against the month,US-16,Should,Passed
+TC-20,TestCase,Reminder email is generated for tomorrow's lesson,US-17,Should,Passed
+TC-21,TestCase,Sent emails appear in the mailbox log,US-18,Could,Passed
+TC-22,TestCase,Exam timer is enforced by the server,US-19,Should,Passed
+TC-23,TestCase,Imported exam is numbered 1 to N and validated,US-20,Could,Passed
+TC-24,TestCase,Tutor stroke lands under the same line on the student phone,US-22,Could,Passed
+TC-25,TestCase,Notes and timer survive reload and do not leak to another student,US-23,Could,Passed
+TC-26,TestCase,Quality gate fails on a broken answer key,US-24,Must,Passed
+TC-27,TestCase,TTS and music return 401 when signed out,US-03,Must,Passed
+DEF-01,Defect,Tutor camera blocked by the Permissions-Policy header,FR-26,High,Closed
+DEF-02,Defect,Live channel name derived from the student id could be guessed,NFR-03,Critical,Closed
+DEF-03,Defect,Text-to-speech endpoint usable by anyone as an open proxy,FR-32,High,Closed
+DEF-04,Defect,Tutor page title truncated on phones,NFR-01,Low,Closed
+DEF-05,Defect,Pending lessons showed raw ISO dates and squeezed buttons,FR-16,Low,Closed
+DEF-06,Defect,Student strokes did not appear on the tutor board until a resize,FR-27,High,Closed
+DEF-07,Defect,Annotations drifted off the text when the side panel opened,FR-27,High,Closed
+DEF-08,Defect,Live room background transparent because of an undefined colour token,FR-26,Medium,Closed
+DEF-09,Defect,Lesson closed from the live room saved the wrong time and duplicated on re-save,FR-29,High,Closed
+DEF-10,Defect,Switching student kept the previous student's notes and submission tabs,NFR-03,Critical,Closed
+DEF-11,Defect,Another student's private file was opened by default and its title broadcast,NFR-03,Critical,Closed
+DEF-12,Defect,Build failed because a server page called a client-only function,FR-10,High,Closed
+CR-01,ChangeRequest,Add a Grade 12 learner flow,BR-01,Must,Delivered
+CR-02,ChangeRequest,Add a second Grade 9 learner on the entrance-exam track,BR-01,Must,Delivered
+CR-03,ChangeRequest,Exam preparation room for tutor and students,BR-07,Should,Delivered
+CR-04,ChangeRequest,Security and usability fixes from the 29 Nov audit,BR-09,Must,Delivered
+CR-05,ChangeRequest,Live classroom version 2,BR-08,Could,In release candidate
+ADR-0001,Decision,Replace the sandboxed prototype with a hosted web app,BR-01,,Accepted
+ADR-0002,Decision,Store live data as JSON documents in one key-value table,BR-11,,Accepted
+ADR-0003,Decision,Grade every answer on the server,BR-09,,Accepted
+ADR-0004,Decision,Use secret HMAC channel names for live sync,BR-09,,Accepted

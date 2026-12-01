@@ -1,0 +1,5 @@
+node_modules
+.DS_Store
+word/_diagrams_tmp
+tools/privacy-patterns.local.txt
+~$*

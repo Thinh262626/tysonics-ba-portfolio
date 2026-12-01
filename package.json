@@ -1,0 +1,22 @@
+{
+  "name": "tysonics-ba-portfolio",
+  "version": "1.0.0",
+  "description": "BA documentation set for the TYSONICS Learning Platform",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "check": "node tools/check-trace.mjs && bash tools/privacy-check.sh",
+    "diagrams": "node tools/render-diagrams.cjs",
+    "word": "node tools/build-docx.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "docx": "^9.5.1",
+    "marked": "^15.0.12"
+  }
+}

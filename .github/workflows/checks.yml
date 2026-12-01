@@ -1,0 +1,16 @@
+name: Documentation checks
+on: [push, pull_request]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Traceability (IDs, coverage, regenerate RTM)
+        run: node tools/check-trace.mjs
+      - name: RTM is up to date
+        run: git diff --exit-code docs/05-testing/12-requirements-traceability-matrix.md
+      - name: No personal data
+        run: bash tools/privacy-check.sh

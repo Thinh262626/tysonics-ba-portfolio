@@ -5,8 +5,8 @@ const { marked } = require("marked");
 const d = require("docx");
 const ROOT = path.resolve(__dirname, "..");
 const OUT = path.join(ROOT, "word");
-const PAGE_W = 9026; // A4 width minus 2 × 1 inch margins, in DXA
-const FONT = "Calibri";
+const PAGE_W = 9071; // A4 width minus 2 × 1 inch margins, in DXA
+const FONT = "Times New Roman"; // document standard: TNR 13, line spacing 1.5, margins 20/20/30/20 mm
 
 const docs = [
   "README.md",
@@ -41,7 +41,7 @@ function cellParas(tokens, opts) {
     if (t.type === "html" && /<br\s*\/?>/i.test(t.text)) parts.push([]);
     else parts[parts.length - 1].push(t);
   }
-  return parts.map((p) => new d.Paragraph({ spacing: { before: 20, after: 20 }, children: inline(p, opts) }));
+  return parts.map((p) => new d.Paragraph({ spacing: { before: 20, after: 20, line: 240, lineRule: "auto" }, children: inline(p, opts) }));
 }
 
 function blocks(tokens, ctx) {
@@ -63,7 +63,7 @@ function blocks(tokens, ctx) {
             children: [new d.ImageRun({ type: "png", data: buf, transformation: { width: Math.round(w * k), height: Math.round(hgt * k) } })] }));
           break;
         }
-        out.push(new d.Paragraph({ spacing: { after: 120 }, children: inline(t.tokens) }));
+        out.push(new d.Paragraph({ alignment: d.AlignmentType.JUSTIFIED, spacing: { before: 120, after: 120 }, children: inline(t.tokens) }));
         break;
       }
       case "blockquote":
@@ -107,7 +107,7 @@ function blocks(tokens, ctx) {
           widths = widths.map((w, i) => w + Math.floor((spare * need[i]) / tot));
         }
         widths[widths.length - 1] += PAGE_W - widths.reduce((a, b) => a + b, 0);
-        const size = cols > 4 ? 16 : 18;
+        const size = cols > 4 ? 20 : 22;
         const mkRow = (cells, header) => new d.TableRow({
           tableHeader: header,
           children: cells.map((c, i) => new d.TableCell({
@@ -140,14 +140,14 @@ function blocks(tokens, ctx) {
           for (const line of t.text.split("\n"))
             out.push(new d.Paragraph({
               spacing: { before: 0, after: 0 }, shading: { type: d.ShadingType.CLEAR, fill: "F2F2F2" },
-              children: [new d.TextRun({ text: line || " ", font: "Consolas", size: 17 })],
+              children: [new d.TextRun({ text: line || " ", font: "Consolas", size: 20 })],
             }));
           out.push(new d.Paragraph({ spacing: { after: 120 }, children: [] }));
         }
         break;
       }
       case "hr":
-        out.push(new d.Paragraph({ border: { bottom: { style: d.BorderStyle.SINGLE, size: 6, color: "8A9BB0", space: 1 } }, spacing: { after: 160 }, children: [] }));
+        out.push(new d.Paragraph({ border: { bottom: { style: d.BorderStyle.SINGLE, size: 6, color: "7F7F7F", space: 1 } }, spacing: { after: 160 }, children: [] }));
         break;
       default:
         break; // space, html comments
@@ -157,14 +157,14 @@ function blocks(tokens, ctx) {
 }
 
 function makeDoc(children) {
-  const h = (size, before, after) => ({ run: { font: FONT, size, bold: true, color: "1F3A5F" }, paragraph: { spacing: { before, after }, keepNext: true } });
+  const h = (size, before, after) => ({ run: { font: FONT, size, bold: true, color: "000000" }, paragraph: { spacing: { before, after }, keepNext: true } });
   return new d.Document({
     creator: "Lê Tần Thịnh", title: "TYSONICS Learning Platform – BA documentation",
     styles: {
       default: {
-        document: { run: { font: FONT, size: 21 }, paragraph: { spacing: { line: 276 } } },
-        title: { run: { font: FONT, size: 40, bold: true, color: "1F3A5F" }, paragraph: { spacing: { before: 0, after: 240 }, keepNext: true } },
-        heading1: h(30, 320, 140), heading2: h(26, 260, 120), heading3: h(23, 220, 100), heading4: h(21, 180, 80),
+        document: { run: { font: FONT, size: 26 }, paragraph: { spacing: { line: 360, lineRule: "auto", before: 120, after: 120 } } },
+        title: { run: { font: FONT, size: 32, bold: true, color: "000000" }, paragraph: { spacing: { before: 0, after: 240 }, keepNext: true } },
+        heading1: h(28, 320, 160), heading2: h(26, 240, 120), heading3: h(26, 200, 100), heading4: h(26, 160, 80),
       },
     },
     numbering: {
@@ -174,9 +174,9 @@ function makeDoc(children) {
       ],
     },
     sections: children.map((ch, i) => ({
-      properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1440, bottom: 1440, left: 1440, right: 1440 } } },
-      headers: { default: new d.Header({ children: [new d.Paragraph({ alignment: d.AlignmentType.RIGHT, children: [new d.TextRun({ text: "TYSONICS Learning Platform · Business Analysis", size: 16, color: "8A8A8A" })] })] }) },
-      footers: { default: new d.Footer({ children: [new d.Paragraph({ alignment: d.AlignmentType.CENTER, children: [new d.TextRun({ children: [d.PageNumber.CURRENT], size: 16, color: "8A8A8A" })] })] }) },
+      properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1134, bottom: 1134, left: 1701, right: 1134 } } },
+      headers: { default: new d.Header({ children: [new d.Paragraph({ alignment: d.AlignmentType.RIGHT, children: [new d.TextRun({ text: "TYSONICS Learning Platform · Business Analysis", size: 20, color: "595959" })] })] }) },
+      footers: { default: new d.Footer({ children: [new d.Paragraph({ alignment: d.AlignmentType.CENTER, children: [new d.TextRun({ children: [d.PageNumber.CURRENT], size: 22 })] })] }) },
       children: ch,
     })),
   });

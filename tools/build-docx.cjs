@@ -6,7 +6,7 @@ const d = require("docx");
 const ROOT = path.resolve(__dirname, "..");
 const OUT = path.join(ROOT, "word");
 const PAGE_W = 9026; // A4 width minus 2 × 1 inch margins, in DXA
-const FONT = "Arial";
+const FONT = "Calibri";
 
 const docs = [
   "README.md",
@@ -70,7 +70,7 @@ function blocks(tokens, ctx) {
         for (const p of t.tokens.filter((x) => x.type === "paragraph"))
           out.push(new d.Paragraph({
             spacing: { after: 120 }, indent: { left: 360 },
-            border: { left: { style: d.BorderStyle.SINGLE, size: 18, color: "8A2B1F", space: 8 } },
+            border: { left: { style: d.BorderStyle.SINGLE, size: 18, color: "1F3A5F", space: 8 } },
             shading: { type: d.ShadingType.CLEAR, fill: "F7F4EE" },
             children: inline(p.tokens, { italics: true }),
           }));
@@ -112,14 +112,14 @@ function blocks(tokens, ctx) {
           tableHeader: header,
           children: cells.map((c, i) => new d.TableCell({
             width: { size: widths[i], type: d.WidthType.DXA },
-            shading: header ? { type: d.ShadingType.CLEAR, fill: "121210" } : undefined,
+            shading: header ? { type: d.ShadingType.CLEAR, fill: "EEF1F5" } : undefined,
             margins: { top: 60, bottom: 60, left: 90, right: 90 },
-            children: cellParas(c.tokens, header ? { bold: true, color: "E7CD8D", size } : { size }),
+            children: cellParas(c.tokens, header ? { bold: true, color: "1A1A1A", size } : { size }),
           })),
         });
         out.push(new d.Table({
           width: { size: PAGE_W, type: d.WidthType.DXA }, columnWidths: widths,
-          borders: Object.fromEntries(["top", "bottom", "left", "right", "insideHorizontal", "insideVertical"].map((k) => [k, { style: d.BorderStyle.SINGLE, size: 4, color: "C9C2B4" }])),
+          borders: Object.fromEntries(["top", "bottom", "left", "right", "insideHorizontal", "insideVertical"].map((k) => [k, { style: d.BorderStyle.SINGLE, size: 4, color: "BFC7D2" }])),
           rows: [mkRow(t.header, true), ...t.rows.map((r) => mkRow(r, false))],
         }));
         out.push(new d.Paragraph({ spacing: { after: 120 }, children: [] }));
@@ -147,7 +147,7 @@ function blocks(tokens, ctx) {
         break;
       }
       case "hr":
-        out.push(new d.Paragraph({ border: { bottom: { style: d.BorderStyle.SINGLE, size: 6, color: "C6A25A", space: 1 } }, spacing: { after: 160 }, children: [] }));
+        out.push(new d.Paragraph({ border: { bottom: { style: d.BorderStyle.SINGLE, size: 6, color: "8A9BB0", space: 1 } }, spacing: { after: 160 }, children: [] }));
         break;
       default:
         break; // space, html comments
@@ -157,13 +157,13 @@ function blocks(tokens, ctx) {
 }
 
 function makeDoc(children) {
-  const h = (size, before, after) => ({ run: { font: FONT, size, bold: true, color: "121210" }, paragraph: { spacing: { before, after }, keepNext: true } });
+  const h = (size, before, after) => ({ run: { font: FONT, size, bold: true, color: "1F3A5F" }, paragraph: { spacing: { before, after }, keepNext: true } });
   return new d.Document({
     creator: "Lê Tần Thịnh", title: "TYSONICS Learning Platform – BA documentation",
     styles: {
       default: {
         document: { run: { font: FONT, size: 21 }, paragraph: { spacing: { line: 276 } } },
-        title: { run: { font: FONT, size: 40, bold: true, color: "8A2B1F" }, paragraph: { spacing: { before: 0, after: 240 }, keepNext: true } },
+        title: { run: { font: FONT, size: 40, bold: true, color: "1F3A5F" }, paragraph: { spacing: { before: 0, after: 240 }, keepNext: true } },
         heading1: h(30, 320, 140), heading2: h(26, 260, 120), heading3: h(23, 220, 100), heading4: h(21, 180, 80),
       },
     },

@@ -4,8 +4,9 @@
 // It also regenerates the RTM so the matrix can never drift from the register.
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const csv = fs.readFileSync(path.join(ROOT, "traceability/requirements-register.csv"), "utf8").trim().split("\n");
 const head = csv.shift().split(",");
 const rows = csv.map((line) => {
